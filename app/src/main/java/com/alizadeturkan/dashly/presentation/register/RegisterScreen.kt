@@ -28,7 +28,7 @@ import com.alizadeturkan.dashly.presentation.components.AppTextField
 import com.alizadeturkan.dashly.presentation.components.AppTitle
 import com.alizadeturkan.dashly.presentation.components.GradientButton
 import com.alizadeturkan.dashly.presentation.components.TopBar
-import com.alizadeturkan.dashly.ui.theme.BackgroundColor
+import com.alizadeturkan.dashly.core.theme.BackgroundColor
 
 @Composable
 fun RegisterScreen(
@@ -46,18 +46,10 @@ fun RegisterScreen(
     modifier: Modifier = Modifier
 ) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .background(BackgroundColor)
     ) {
-        TopBar(
-            onMenuClick = onMenuClick,
-            onLoginClick = onLoginClick,
-            onRegisterClick = onRegisterClick,
-            onCartClick = onCartClick,
-            onLogoClick = onLogoClick
-        )
-
         Box(
             modifier = Modifier
                 .fillMaxSize()

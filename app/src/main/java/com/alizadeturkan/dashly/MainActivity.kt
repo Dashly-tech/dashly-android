@@ -15,8 +15,11 @@ import androidx.compose.ui.Modifier
 import com.alizadeturkan.dashly.presentation.components.TopBar
 import com.alizadeturkan.dashly.presentation.login.LoginScreen
 import com.alizadeturkan.dashly.presentation.register.RegisterScreen
-import com.alizadeturkan.dashly.ui.theme.DashlyTheme
+import com.alizadeturkan.dashly.core.theme.DashlyTheme
+import com.alizadeturkan.dashly.presentation.category.CategoryScreen
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,6 +35,9 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     topBar = {
                         TopBar(
+                            true,
+                            {},
+                            {},
                             {},
                             {},
                             {},
@@ -51,15 +57,7 @@ class MainActivity : ComponentActivity() {
                             modifier = Modifier.padding(innerPadding)
                         )
                     } else {
-                        RegisterScreen(
-                            name = nameState,
-                            email = emailState,
-                            password = passwordState,
-                            onNameChange = { nameState = it },
-                            onEmailChange = { emailState = it },
-                            onPasswordChange = { passwordState = it },
-                            onLoginClick = { isLoginScreen = true },
-                            onRegisterClick = { /* Register logic */ },
+                        CategoryScreen(
                             modifier = Modifier.padding(innerPadding)
                         )
                     }

@@ -1,4 +1,4 @@
-package com.alizadeturkan.dashly.ui.theme
+package com.alizadeturkan.dashly.core.theme
 
 import androidx.compose.ui.graphics.Color
 
