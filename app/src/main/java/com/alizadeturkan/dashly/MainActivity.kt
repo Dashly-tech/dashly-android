@@ -12,10 +12,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import com.alizadeturkan.dashly.presentation.components.TopBar
-import com.alizadeturkan.dashly.presentation.login.LoginScreen
-import com.alizadeturkan.dashly.presentation.register.RegisterScreen
+import androidx.navigation.compose.rememberNavController
+import com.alizadeturkan.dashly.core.components.TopBar
+import com.alizadeturkan.dashly.presentation.auth.login.LoginScreen
 import com.alizadeturkan.dashly.core.theme.DashlyTheme
+import com.alizadeturkan.dashly.navigation.AppNavHost
+import com.alizadeturkan.dashly.presentation.auth.navigation.LoginRoute
 import com.alizadeturkan.dashly.presentation.category.CategoryScreen
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -26,41 +28,33 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             DashlyTheme {
-                var emailState by remember { mutableStateOf("") }
-                var nameState by remember { mutableStateOf("") }
-                var passwordState by remember { mutableStateOf("") }
-                var isLoginScreen by remember { mutableStateOf(false) }
-
+                val navController = rememberNavController()
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
                     topBar = {
                         TopBar(
-                            true,
+                            false,
                             {},
                             {},
+                            {
+                                navController.navigate(LoginRoute){
+                                    launchSingleTop = true
+                                }
+                            },
                             {},
                             {},
-                            {},
-                            {},
+                            {
+                                navController.navigate(LoginRoute){
+                                    launchSingleTop = true
+                                }
+                            },
                             {}
                         )
                     }
                 ) { innerPadding ->
-                    if (isLoginScreen) {
-                        LoginScreen(
-                            email = emailState,
-                            password = passwordState,
-                            onEmailChange = { emailState = it },
-                            onPasswordChange = { passwordState = it },
-                            onLoginClick = { /* Login logic */ },
-                            onRegisterClick = { isLoginScreen = false },
-                            modifier = Modifier.padding(innerPadding)
-                        )
-                    } else {
-                        CategoryScreen(
-                            modifier = Modifier.padding(innerPadding)
-                        )
-                    }
+                    AppNavHost(
+                        navController = navController,
+                        modifier = Modifier.padding(innerPadding))
                 }
             }
         }

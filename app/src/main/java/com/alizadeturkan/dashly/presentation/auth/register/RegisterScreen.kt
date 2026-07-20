@@ -1,4 +1,4 @@
-package com.alizadeturkan.dashly.presentation.register
+package com.alizadeturkan.dashly.presentation.auth.register
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -24,10 +24,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.alizadeturkan.dashly.presentation.components.AppTextField
-import com.alizadeturkan.dashly.presentation.components.AppTitle
-import com.alizadeturkan.dashly.presentation.components.GradientButton
-import com.alizadeturkan.dashly.presentation.components.TopBar
+import com.alizadeturkan.dashly.core.components.AppTextField
+import com.alizadeturkan.dashly.core.components.AppTitle
+import com.alizadeturkan.dashly.core.components.GradientButton
 import com.alizadeturkan.dashly.core.theme.BackgroundColor
 
 @Composable
@@ -40,9 +39,6 @@ fun RegisterScreen(
     onPasswordChange: (String) -> Unit,
     onLoginClick: () -> Unit,
     onRegisterClick: () -> Unit,
-    onMenuClick: () -> Unit = {},
-    onCartClick: () -> Unit = {},
-    onLogoClick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Column(

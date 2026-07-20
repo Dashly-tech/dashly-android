@@ -1,4 +1,4 @@
-package com.alizadeturkan.dashly.presentation.components
+package com.alizadeturkan.dashly.core.components
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer

@@ -20,10 +20,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.alizadeturkan.dashly.presentation.components.AppTitle
-import com.alizadeturkan.dashly.presentation.components.GradientButton
-import com.alizadeturkan.dashly.presentation.components.SecondaryButton
-import com.alizadeturkan.dashly.presentation.components.TopBar
+import com.alizadeturkan.dashly.core.components.AppTitle
+import com.alizadeturkan.dashly.core.components.GradientButton
+import com.alizadeturkan.dashly.core.components.SecondaryButton
 import com.alizadeturkan.dashly.core.theme.BackgroundColor
 
 @Composable
