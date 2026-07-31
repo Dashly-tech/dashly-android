@@ -1,4 +1,4 @@
-package com.alizadeturkan.dashly.presentation.category
+package com.alizadeturkan.dashly.presentation.catalog
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

@@ -1,4 +1,4 @@
-package com.alizadeturkan.dashly.presentation.category
+package com.alizadeturkan.dashly.presentation.catalog
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -32,7 +33,8 @@ import com.alizadeturkan.dashly.core.components.AppTitle
 
 @Composable
 fun CategoryScreen(
-    modifier: Modifier,
+    onDishClick : () -> Unit,
+    modifier: Modifier= Modifier,
     viewModel: CategoryViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -124,5 +126,11 @@ fun CategoryScreen(
         }
 
     }
+}
+
+@Preview
+@Composable
+fun CategoryScreenPreview() {
+    CategoryScreen({},modifier = Modifier)
 }
 

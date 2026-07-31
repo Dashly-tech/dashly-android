@@ -25,8 +25,11 @@ import com.alizadeturkan.dashly.core.components.GradientButton
 import com.alizadeturkan.dashly.core.components.SecondaryButton
 import com.alizadeturkan.dashly.core.theme.BackgroundColor
 
+
 @Composable
 fun WelcomeScreen(
+    onViewFullAppClick: () -> Unit = {},
+    onBrowseDishesClick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -44,17 +47,13 @@ fun WelcomeScreen(
             AppTitle(
                 "Dashly",
                 modifier = Modifier,
-                style = MaterialTheme.typography.titleMedium.merge(
-                    TextStyle(
-                        brush = Brush.horizontalGradient(
-                            colors = listOf(
-                                Color(0xFFFF8A00),
-                                Color(0xFFFF3D81)
-                            )
-                        )
+                brush = Brush.horizontalGradient(
+                    colors = listOf(
+                        Color(0xFFFF8A00),
+                        Color(0xFFFF3D81)
                     )
                 ),
-                fontSize = 20.sp
+                fontSize = 42.sp
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -74,12 +73,12 @@ fun WelcomeScreen(
             ) {
                 GradientButton(
                     "View Full App",
-                    onClick = {}
+                    onClick = onViewFullAppClick
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 SecondaryButton(
                     "Browse Dishes",
-                    onClick = {}
+                    onClick = onBrowseDishesClick
                 )
             }
         }

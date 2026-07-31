@@ -1,0 +1,103 @@
+package com.alizadeturkan.dashly.core.navigation
+
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalNavigationDrawer
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.rememberDrawerState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.navigation.compose.rememberNavController
+import com.alizadeturkan.dashly.core.components.TopBar
+import com.alizadeturkan.dashly.presentation.drawer.DashlyDrawerContent
+import kotlinx.coroutines.launch
+
+@Composable
+fun MainAppScreen() {
+    val navController = rememberNavController()
+    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    val scope = rememberCoroutineScope()
+
+    var isLoggedIn by remember { mutableStateOf(false) }
+
+    fun navigateAndClose(action: () -> Unit) {
+        scope.launch { drawerState.close() }
+        action()
+    }
+
+    ModalNavigationDrawer(
+        drawerState = drawerState,
+        drawerContent = {
+            DashlyDrawerContent(
+                onCloseClick = { scope.launch { drawerState.close() } },
+                onHomeClick = {
+                    navigateAndClose {
+                        navController.navigate(Screen.Welcome) {
+                            popUpTo(Screen.Welcome) { inclusive = true }
+                        }
+                    }
+                },
+                onLatestDishesClick = {
+                    navigateAndClose { navController.navigate(Screen.AllApp) }
+                },
+                onDiscountedDishesClick = {
+                    navigateAndClose { navController.navigate(Screen.AllApp) }
+                },
+                onPopularRestaurantsClick = {
+                    navigateAndClose { navController.navigate(Screen.AllApp) }
+                },
+                onPopularDishesClick = {
+                    navigateAndClose { navController.navigate(Screen.AllApp) }
+                },
+                onDishesCatalogClick = {
+                    navigateAndClose { navController.navigate(Screen.DishesCatalog) }
+                },
+                onAllRestaurantsClick = {
+                    navigateAndClose { navController.navigate(Screen.AllRestaurants) }
+                }
+            )
+        }
+    ) {
+        Scaffold(
+            containerColor = MaterialTheme.colorScheme.background,
+            topBar = {
+                TopBar(
+                    isLoggedIn = isLoggedIn,
+                    onMenuClick = {
+                        scope.launch { drawerState.open() }
+                    },
+                    onLogoClick = {
+                        navController.navigate(Screen.Welcome) {
+                            popUpTo(Screen.Welcome) { inclusive = true }
+                        }
+                    },
+                    onLoginClick = {
+                        navController.navigate(Screen.Login)
+                    },
+                    onRegisterClick = {
+                        navController.navigate(Screen.Register)
+                    },
+                    onProfileClick = {
+                    },
+                    onLogoutClick = {
+                        isLoggedIn = false
+                    },
+                    onCartClick = {
+                    }
+                )
+            }
+        ) { innerPadding ->
+            DashlyNavHost(
+                navController = navController,
+                modifier = Modifier.padding(innerPadding)
+            )
+        }
+    }
+}

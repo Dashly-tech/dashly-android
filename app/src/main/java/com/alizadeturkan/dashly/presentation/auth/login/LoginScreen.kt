@@ -31,11 +31,11 @@ import com.alizadeturkan.dashly.core.theme.BackgroundColor
 
 @Composable
 fun LoginScreen(
-    email: String,
-    password: String,
+    email: String = "",
+    password: String = "",
     onEmailChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
-    onLoginClick: () -> Unit,
+    onLoginSuccess: () -> Unit,
     onRegisterClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -98,7 +98,7 @@ fun LoginScreen(
 
                     GradientButton(
                         text = "Login",
-                        onClick = onLoginClick,
+                        onClick = onLoginSuccess,
                         modifier = Modifier
                             .fillMaxWidth()
                     )
@@ -130,15 +130,3 @@ fun LoginScreen(
     }
 }
 
-@Preview
-@Composable
-fun LoginScreenPreview(showSystemUi: Boolean = true) {
-    LoginScreen(
-        email = "",
-        password = "",
-        onEmailChange = {},
-        onPasswordChange = {},
-        onLoginClick = {},
-        onRegisterClick = {}
-    )
-}

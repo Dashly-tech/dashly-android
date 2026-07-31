@@ -1,4 +1,4 @@
-package com.alizadeturkan.dashly.presentation.category
+package com.alizadeturkan.dashly.presentation.catalog
 
 import com.alizadeturkan.dashly.domain.Category
 
