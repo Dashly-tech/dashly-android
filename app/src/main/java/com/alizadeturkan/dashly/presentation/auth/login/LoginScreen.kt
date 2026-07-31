@@ -1,4 +1,4 @@
-package com.alizadeturkan.dashly.presentation.register
+package com.alizadeturkan.dashly.presentation.auth.login
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -24,25 +24,19 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.alizadeturkan.dashly.presentation.components.AppTextField
-import com.alizadeturkan.dashly.presentation.components.AppTitle
-import com.alizadeturkan.dashly.presentation.components.GradientButton
-import com.alizadeturkan.dashly.presentation.components.TopBar
+import com.alizadeturkan.dashly.core.components.AppTextField
+import com.alizadeturkan.dashly.core.components.AppTitle
+import com.alizadeturkan.dashly.core.components.GradientButton
 import com.alizadeturkan.dashly.core.theme.BackgroundColor
 
 @Composable
-fun RegisterScreen(
-    name: String,
-    email: String,
-    password: String,
-    onNameChange: (String) -> Unit,
+fun LoginScreen(
+    email: String = "",
+    password: String = "",
     onEmailChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
-    onLoginClick: () -> Unit,
+    onLoginSuccess: () -> Unit,
     onRegisterClick: () -> Unit,
-    onMenuClick: () -> Unit = {},
-    onCartClick: () -> Unit = {},
-    onLogoClick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -77,7 +71,7 @@ fun RegisterScreen(
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     AppTitle(
-                        text = "Register",
+                        text = "Login",
                         brush = Brush.horizontalGradient(
                             listOf(
                                 Color(0xFFFF8A00),
@@ -85,12 +79,6 @@ fun RegisterScreen(
                             ),
                         ),
                         fontSize = 26.sp
-                    )
-                    AppTextField(
-                        value = name,
-                        onValueChange = onNameChange,
-                        label = "Name",
-                        placeholder = "Enter your name"
                     )
 
                     AppTextField(
@@ -109,8 +97,8 @@ fun RegisterScreen(
                     )
 
                     GradientButton(
-                        text = "Register",
-                        onClick = onRegisterClick,
+                        text = "Login",
+                        onClick = onLoginSuccess,
                         modifier = Modifier
                             .fillMaxWidth()
                     )
@@ -120,17 +108,17 @@ fun RegisterScreen(
                     ) {
 
                         Text(
-                            text = "Already have an account?",
+                            text = "Don't have an account?",
                             color = Color.LightGray,
                             style = MaterialTheme.typography.bodyMedium
                         )
 
                         TextButton(
-                            onClick = onLoginClick,
+                            onClick = onRegisterClick,
                             contentPadding = PaddingValues(0.dp)
                         ) {
                             Text(
-                                text = " Login",
+                                text = " Register",
                                 color = Color(0xFFFFA000)
                             )
                         }
@@ -142,17 +130,3 @@ fun RegisterScreen(
     }
 }
 
-@Preview
-@Composable
-fun RegisterScreen() {
-    RegisterScreen(
-        name = "",
-        email = "",
-        password = "",
-        onNameChange = {},
-        onEmailChange = {},
-        onPasswordChange = {},
-        onLoginClick = {},
-        onRegisterClick = {}
-    )
-}

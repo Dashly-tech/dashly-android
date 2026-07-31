@@ -1,4 +1,4 @@
-package com.alizadeturkan.dashly.presentation.category
+package com.alizadeturkan.dashly.presentation.catalog
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -29,12 +29,12 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alizadeturkan.dashly.core.theme.BackgroundColor
-import com.alizadeturkan.dashly.presentation.components.AppTitle
-import com.alizadeturkan.dashly.presentation.components.TopBar
+import com.alizadeturkan.dashly.core.components.AppTitle
 
 @Composable
 fun CategoryScreen(
-    modifier: Modifier,
+    onDishClick : () -> Unit,
+    modifier: Modifier= Modifier,
     viewModel: CategoryViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -126,5 +126,11 @@ fun CategoryScreen(
         }
 
     }
+}
+
+@Preview
+@Composable
+fun CategoryScreenPreview() {
+    CategoryScreen({},modifier = Modifier)
 }
 

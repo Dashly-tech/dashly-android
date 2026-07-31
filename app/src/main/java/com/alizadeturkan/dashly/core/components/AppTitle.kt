@@ -1,4 +1,4 @@
-package com.alizadeturkan.dashly.presentation.components
+package com.alizadeturkan.dashly.core.components
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
