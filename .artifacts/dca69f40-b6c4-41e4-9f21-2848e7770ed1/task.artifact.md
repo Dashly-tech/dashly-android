@@ -1,4 +1,0 @@
-- [x] Update `Theme.kt` with brand background colors
-- [x] Set `Scaffold` background in `MainAppScreen.kt`
-- [x] Fix `TopBar.kt` background to cover status bar padding
-- [x] Verify fix
