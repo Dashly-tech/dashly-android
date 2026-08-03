@@ -9,14 +9,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -28,25 +26,20 @@ import com.alizadeturkan.dashly.core.theme.BackgroundColor
 
 @Composable
 fun WelcomeScreen(
+    modifier: Modifier = Modifier,
     onViewFullAppClick: () -> Unit = {},
-    onBrowseDishesClick: () -> Unit = {},
-    modifier: Modifier = Modifier
+    onBrowseDishesClick: () -> Unit = {}
 ) {
+
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
-            .background(BackgroundColor)
+            .background(BackgroundColor),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .weight(1f),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
             AppTitle(
                 "Dashly",
-                modifier = Modifier,
                 brush = Brush.horizontalGradient(
                     colors = listOf(
                         Color(0xFFFF8A00),
@@ -83,7 +76,7 @@ fun WelcomeScreen(
             }
         }
     }
-}
+
 
 @Preview
 @Composable

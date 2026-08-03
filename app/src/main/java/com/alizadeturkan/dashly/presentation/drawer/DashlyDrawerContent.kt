@@ -51,7 +51,7 @@ fun DashlyDrawerContent(
 ) {
     ModalDrawerSheet(
         drawerContainerColor = BackgroundColor,
-        windowInsets = WindowInsets(0, 0, 0, 0),
+        windowInsets = WindowInsets(0.dp),
         modifier = modifier
             .fillMaxHeight()
             .fillMaxWidth(0.78f)
@@ -63,16 +63,15 @@ fun DashlyDrawerContent(
                 .navigationBarsPadding()
                 .padding(horizontal = 16.dp, vertical = 12.dp)
         ) {
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    AppLogo(
-                        onClick = onHomeClick,
-                    )
-                }
+                AppLogo(
+                    onClick = onHomeClick,
+                )
 
                 IconButton(onClick = onCloseClick) {
                     Icon(
@@ -178,4 +177,3 @@ fun DashlyDrawerContent(
         }
     }
 }
-

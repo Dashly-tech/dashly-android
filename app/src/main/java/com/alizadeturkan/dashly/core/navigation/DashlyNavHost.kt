@@ -8,6 +8,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.alizadeturkan.dashly.presentation.allApp.AllApp
 import com.alizadeturkan.dashly.presentation.auth.login.LoginScreen
+import com.alizadeturkan.dashly.presentation.auth.register.RegisterRoute
 import com.alizadeturkan.dashly.presentation.catalog.CategoryScreen
 import com.alizadeturkan.dashly.presentation.welcome.WelcomeScreen
 
@@ -48,6 +49,21 @@ fun DashlyNavHost(
                 },
                 onEmailChange = {},
                 onPasswordChange = {},
+            )
+        }
+
+        composable<Screen.Register> {
+            RegisterRoute(
+                onNavigateToLogin = {
+                    navController.navigate(Screen.Login)
+                },
+                onRegisterSuccess = {
+                    navController.navigate(Screen.Welcome) {
+                        popUpTo(Screen.Register) {
+                            inclusive = true
+                        }
+                    }
+                }
             )
         }
 
