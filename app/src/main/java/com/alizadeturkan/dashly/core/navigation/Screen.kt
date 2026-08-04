@@ -23,6 +23,6 @@ sealed interface Screen {
     @Serializable
     data object AllRestaurants : Screen
 
-//    @Serializable
-//    data class DishDetail(val dishId: String) : Screen
+    @Serializable
+    data class Menu(val restaurantId: String) : Screen
 }
