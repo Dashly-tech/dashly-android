@@ -1,20 +1,29 @@
 package com.alizadeturkan.dashly.core.di
 
+import android.content.Context
 import com.alizadeturkan.dashly.core.utils.Constants.BASE_URL
-import com.alizadeturkan.dashly.data.remote.CategoryApiService
+import com.alizadeturkan.dashly.data.local.TokenManager
+import com.alizadeturkan.dashly.data.remote.service.AuthApiService
+import com.alizadeturkan.dashly.data.remote.service.CategoryApiService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import com.google.gson.Gson
 import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
+
+    @Provides
+    @Singleton
+    fun provideGson(): Gson = Gson()
 
     @Provides
     @Singleton
@@ -31,6 +40,7 @@ object NetworkModule {
             .addInterceptor(loggingInterceptor)
             .build()
     }
+
     @Provides
     @Singleton
     fun provideRetrofit(okHttpClient: OkHttpClient): Retrofit {
@@ -43,7 +53,13 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideCategoryApiService(retrofit: Retrofit): CategoryApiService{
+    fun provideCategoryApiService(retrofit: Retrofit): CategoryApiService {
         return retrofit.create(CategoryApiService::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideAuthApiService(retrofit: Retrofit): AuthApiService {
+        return retrofit.create(AuthApiService::class.java)
     }
 }

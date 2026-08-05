@@ -1,4 +1,4 @@
-package com.alizadeturkan.dashly.data.remote
+package com.alizadeturkan.dashly.data.remote.dto
 
 import com.google.gson.annotations.SerializedName
 

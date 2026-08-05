@@ -119,7 +119,7 @@ fun CategoryScreen(
                     items(
                         uiState.categories,
                         key = { it.id }) { category ->
-                        CategoryItem(category = category)
+                        CategoryItem(categoryUiModel = category)
                     }
                 }
             }

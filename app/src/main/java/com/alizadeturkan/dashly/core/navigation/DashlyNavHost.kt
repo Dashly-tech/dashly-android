@@ -9,6 +9,7 @@ import androidx.navigation.compose.composable
 import com.alizadeturkan.dashly.domain.model.MenuItemUiModel
 import com.alizadeturkan.dashly.domain.model.RestaurantUiModel
 import com.alizadeturkan.dashly.presentation.allApp.AllApp
+import com.alizadeturkan.dashly.presentation.auth.login.LoginRoute
 import com.alizadeturkan.dashly.presentation.auth.login.LoginScreen
 import com.alizadeturkan.dashly.presentation.auth.register.RegisterRoute
 import com.alizadeturkan.dashly.presentation.catalog.CategoryScreen
@@ -22,7 +23,7 @@ fun DashlyNavHost(
 ) {
     NavHost(
         navController = navController,
-        startDestination = Screen.Menu(""),
+        startDestination = Screen.Welcome,
         modifier = modifier
     ) {
         composable<Screen.Welcome> {
@@ -37,28 +38,32 @@ fun DashlyNavHost(
         }
 
         composable<Screen.Login> {
-            LoginScreen(
-                email = "",
-                password = "",
+            LoginRoute(
+                onNavigateToRegister = {
+                    navController.navigate(Screen.Register){
+                        popUpTo(Screen.Register){
+                            inclusive = true
+                        }
+                    }
+                },
                 onLoginSuccess = {
                     navController.navigate(Screen.Welcome) {
                         popUpTo(Screen.Login) {
                             inclusive = true
                         }
                     }
-                },
-                onRegisterClick = {
-                    navController.navigate(Screen.Register)
-                },
-                onEmailChange = {},
-                onPasswordChange = {},
+                }
             )
         }
 
         composable<Screen.Register> {
             RegisterRoute(
                 onNavigateToLogin = {
-                    navController.navigate(Screen.Login)
+                    navController.navigate(Screen.Login){
+                        popUpTo(Screen.Login){
+                            inclusive = true
+                        }
+                    }
                 },
                 onRegisterSuccess = {
                     navController.navigate(Screen.Welcome) {
