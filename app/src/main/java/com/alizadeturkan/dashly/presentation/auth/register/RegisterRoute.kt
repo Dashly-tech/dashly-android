@@ -1,43 +1,46 @@
 package com.alizadeturkan.dashly.presentation.auth.register
 
+import android.widget.Toast
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.ViewModelStoreOwner
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
-
 
 @Composable
 fun RegisterRoute(
     onNavigateToLogin: () -> Unit,
     onRegisterSuccess: () -> Unit,
-    viewModel: RegisterViewModel = hiltViewModel(
-        checkNotNull<ViewModelStoreOwner>(
-            LocalViewModelStoreOwner.current
-        ) {
-            "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
-        }, null
-    )
+    modifier: Modifier = Modifier,
+    viewModel: RegisterViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+
+    LaunchedEffect(uiState.isSuccess) {
+        if (uiState.isSuccess) {
+            Toast.makeText(context, "Registration successful!", Toast.LENGTH_SHORT).show()
+            onRegisterSuccess()
+        }
+    }
 
     RegisterScreen(
-        name = uiState.name,
-        email = uiState.email,
-        password = uiState.password,
-        confirmPassword = uiState.confirmPassword,
-        onNameChange = viewModel::onNameChange,
-        onEmailChange = viewModel::onEmailChange,
-        onPasswordChange = viewModel::onPasswordChange,
-        onConfirmPasswordChange = viewModel::onConfirmPasswordChange,
+        uiState = uiState,
+        onNameChange = { name ->
+            viewModel.onEvent(RegisterUiEvent.NameChanged(name))
+        },
+        onEmailChange = { email ->
+            viewModel.onEvent(RegisterUiEvent.EmailChanged(email))
+        },
+        onPasswordChange = { password ->
+            viewModel.onEvent(RegisterUiEvent.PasswordChanged(password))
+        },
         onLoginClick = onNavigateToLogin,
-        onRegisterClick = { viewModel.onRegisterClick(onSuccess = onRegisterSuccess) },
-        isLoading = uiState.isLoading,
-        nameError = uiState.nameError,
-        emailError = uiState.emailError,
-        passwordError = uiState.passwordError,
-        confirmPasswordError = uiState.confirmPasswordError,
-        generalError = uiState.generalError
+        onRegisterClick = {
+            viewModel.onEvent(RegisterUiEvent.RegisterClicked)
+        },
+        modifier = modifier
     )
 }

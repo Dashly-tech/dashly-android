@@ -2,94 +2,98 @@ package com.alizadeturkan.dashly.presentation.auth.register
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.alizadeturkan.dashly.presentation.auth.AuthRepository
-import com.alizadeturkan.dashly.presentation.auth.RegisterResult
+import com.alizadeturkan.dashly.core.data.Resource
+import com.alizadeturkan.dashly.domain.usecase.auth.RegisterUseCase
+import com.alizadeturkan.dashly.domain.usecase.auth.validation.ValidateEmail
+import com.alizadeturkan.dashly.domain.usecase.auth.validation.ValidateName
+import com.alizadeturkan.dashly.domain.usecase.auth.validation.ValidatePassword
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
 import javax.inject.Inject
-
-private val EMAIL_REGEX = Regex("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")
-private const val MIN_PASSWORD_LENGTH = 6
 
 @HiltViewModel
 class RegisterViewModel @Inject constructor(
-    private val authRepository: AuthRepository
+    private val registerUseCase: RegisterUseCase,
+    private val validateName: ValidateName,
+    private val validateEmail: ValidateEmail,
+    private val validatePassword: ValidatePassword
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(RegisterUiState())
     val uiState: StateFlow<RegisterUiState> = _uiState.asStateFlow()
 
-    fun onNameChange(name: String) {
-        _uiState.update { it.copy(name = name, nameError = null, generalError = null) }
-    }
+    fun onEvent(event: RegisterUiEvent) {
+        when (event) {
+            is RegisterUiEvent.NameChanged -> {
+                _uiState.update { it.copy(name = event.name) }
+            }
 
-    fun onEmailChange(email: String) {
-        _uiState.update { it.copy(email = email, emailError = null, generalError = null) }
-    }
+            is RegisterUiEvent.EmailChanged -> {
+                _uiState.update { it.copy(email = event.email) }
+            }
 
-    fun onPasswordChange(password: String) {
-        _uiState.update { it.copy(password = password, passwordError = null, generalError = null) }
-    }
+            is RegisterUiEvent.PasswordChanged -> {
+                _uiState.update { it.copy(password = event.password) }
+            }
 
-    fun onConfirmPasswordChange(confirmPassword: String) {
-        _uiState.update { it.copy(confirmPassword = confirmPassword, confirmPasswordError = null, generalError = null) }
-    }
+            is RegisterUiEvent.RegisterClicked -> {
+                submitData()
+            }
 
-    fun onRegisterClick(onSuccess: () -> Unit) {
-        val validated = validate(_uiState.value)
-        _uiState.value = validated
-
-        if (validated.hasFieldErrors) return // network çağırışına getmir, user əvvəl formu düzəltməlidir
-
-        viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, generalError = null) }
-
-            when (val result = authRepository.register(
-                name = validated.name,
-                email = validated.email,
-                password = validated.password
-            )) {
-                is RegisterResult.Success -> {
-                    _uiState.update { it.copy(isLoading = false) }
-                    onSuccess()
-                }
-                is RegisterResult.Error -> {
-                    _uiState.update { it.copy(isLoading = false, generalError = result.message) }
-                }
+            is RegisterUiEvent.ErrorDismissed -> {
+                _uiState.update { it.copy(errorMessage = null) }
             }
         }
     }
 
-    private fun validate(state: RegisterUiState): RegisterUiState {
-        val nameError = if (state.name.isBlank()) "Ad boş ola bilməz" else null
+    private fun submitData() {
+        val currentState = _uiState.value
 
-        val emailError = when {
-            state.email.isBlank() -> "Email boş ola bilməz"
-            !EMAIL_REGEX.matches(state.email) -> "Email formatı yanlışdır"
-            else -> null
+        val nameResult = validateName(currentState.name)
+        val emailResult = validateEmail(currentState.email)
+        val passwordResult = validatePassword(currentState.password)
+
+        val hasError = listOf(nameResult, emailResult, passwordResult).any { !it.successful }
+
+        if (hasError) {
+            _uiState.update {
+                it.copy(
+                    nameError = nameResult.errorMessage,
+                    emailError = emailResult.errorMessage,
+                    passwordError = passwordResult.errorMessage
+                )
+            }
+            return
         }
+        registerUseCase(currentState.name, currentState.email, currentState.password)
+            .onEach { result ->
+                when (result) {
+                    is Resource.Loading -> {
+                        _uiState.update {
+                            it.copy(isLoading = true, errorMessage = null)
+                        }
+                    }
 
-        val passwordError = when {
-            state.password.isBlank() -> "Şifrə boş ola bilməz"
-            state.password.length < MIN_PASSWORD_LENGTH -> "Şifrə ən azı $MIN_PASSWORD_LENGTH simvol olmalıdır"
-            else -> null
-        }
+                    is Resource.Success -> {
+                        _uiState.update {
+                            it.copy(isLoading = false, isSuccess = true)
+                        }
+                    }
 
-        val confirmPasswordError = when {
-            state.confirmPassword.isBlank() -> "Şifrəni təsdiqləyin"
-            state.confirmPassword != state.password -> "Şifrələr uyğun gəlmir"
-            else -> null
-        }
-
-        return state.copy(
-            nameError = nameError,
-            emailError = emailError,
-            passwordError = passwordError,
-            confirmPasswordError = confirmPasswordError
-        )
+                    is Resource.Error -> {
+                        _uiState.update {
+                            it.copy(
+                                isLoading = false,
+                                errorMessage = result.message
+                            )
+                        }
+                    }
+                }
+            }.launchIn(viewModelScope)
     }
 }

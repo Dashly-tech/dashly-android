@@ -19,11 +19,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.alizadeturkan.dashly.domain.Category
+import com.alizadeturkan.dashly.domain.model.CategoryUiModel
 
 @Composable
 fun CategoryItem(
-    category: Category,
+    categoryUiModel: CategoryUiModel,
 ) {
     Card(
         modifier = Modifier
@@ -48,14 +48,14 @@ fun CategoryItem(
             ) {
 
                 Text(
-                    text = category.icon,
+                    text = categoryUiModel.icon,
                     fontSize = 42.sp
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = category.name,
+                    text = categoryUiModel.name,
                     color = Color(0xFFFF7A00),
                     fontSize = 20.sp,
                     fontWeight = FontWeight.SemiBold
@@ -69,7 +69,7 @@ fun CategoryItem(
 @Composable
 fun CategoryItemPreview() {
     CategoryItem(
-        category = Category(
+        categoryUiModel = CategoryUiModel(
             id = 1,
             name = "Pizza",
             icon = "🍕"
