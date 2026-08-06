@@ -1,4 +1,4 @@
-package com.alizadeturkan.dashly.domain.usecase
+package com.alizadeturkan.dashly.domain.usecase.category
 
 import com.alizadeturkan.dashly.core.data.Resource
 import com.alizadeturkan.dashly.domain.model.CategoryUiModel

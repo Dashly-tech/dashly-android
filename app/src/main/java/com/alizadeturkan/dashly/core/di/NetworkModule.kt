@@ -5,6 +5,8 @@ import com.alizadeturkan.dashly.core.utils.Constants.BASE_URL
 import com.alizadeturkan.dashly.data.local.TokenManager
 import com.alizadeturkan.dashly.data.remote.service.AuthApiService
 import com.alizadeturkan.dashly.data.remote.service.CategoryApiService
+import com.alizadeturkan.dashly.data.remote.service.MenuApiService
+import com.alizadeturkan.dashly.data.remote.service.RestaurantApiService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -61,5 +63,17 @@ object NetworkModule {
     @Singleton
     fun provideAuthApiService(retrofit: Retrofit): AuthApiService {
         return retrofit.create(AuthApiService::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideRestaurantApiService(retrofit: Retrofit): RestaurantApiService {
+        return retrofit.create(RestaurantApiService::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideMenuApiService(retrofit: Retrofit): MenuApiService {
+        return retrofit.create(MenuApiService::class.java)
     }
 }

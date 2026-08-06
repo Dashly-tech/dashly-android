@@ -1,6 +1,6 @@
 package com.alizadeturkan.dashly.domain.model
 
-data class RestaurantUiModel(
+data class RestaurantItemUiModel(
     val id: String,
     val name: String,
     val type: String,

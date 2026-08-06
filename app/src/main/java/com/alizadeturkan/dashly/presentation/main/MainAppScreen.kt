@@ -1,6 +1,5 @@
 package com.alizadeturkan.dashly.core.navigation
 
-
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.MaterialTheme
@@ -9,23 +8,25 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.rememberNavController
 import com.alizadeturkan.dashly.core.components.TopBar
 import com.alizadeturkan.dashly.presentation.drawer.DashlyDrawerContent
+import com.alizadeturkan.dashly.presentation.main.MainViewModel
 import kotlinx.coroutines.launch
 
 @Composable
-fun MainAppScreen() {
+fun MainAppScreen(
+    viewModel: MainViewModel = hiltViewModel()
+) {
     val navController = rememberNavController()
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
 
-    var isLoggedIn by remember { mutableStateOf(false) }
+    val isLoggedIn by viewModel.isLoggedIn.collectAsStateWithLifecycle()
 
     fun navigateAndClose(action: () -> Unit) {
         scope.launch { drawerState.close() }
@@ -85,11 +86,13 @@ fun MainAppScreen() {
                         navController.navigate(Screen.Register)
                     },
                     onProfileClick = {
+                        // Profile nav
                     },
                     onLogoutClick = {
-                        isLoggedIn = false
+                        viewModel.logout()
                     },
                     onCartClick = {
+                        // Cart nav
                     }
                 )
             }

@@ -3,6 +3,7 @@ package com.alizadeturkan.dashly.core.navigation
 import kotlinx.serialization.Serializable
 
 
+@Serializable
 sealed interface Screen {
 
     @Serializable
@@ -21,7 +22,8 @@ sealed interface Screen {
     data object DishesCatalog : Screen
 
     @Serializable
-    data object AllRestaurants : Screen
+    data object AllRestaurants : Screen{
+    }
 
     @Serializable
     data class Menu(val restaurantId: String) : Screen
