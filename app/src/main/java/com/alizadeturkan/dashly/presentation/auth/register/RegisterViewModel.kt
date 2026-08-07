@@ -2,8 +2,8 @@ package com.alizadeturkan.dashly.presentation.auth.register
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.alizadeturkan.dashly.presentation.auth.AuthRepository
-import com.alizadeturkan.dashly.presentation.auth.RegisterResult
+import com.alizadeturkan.dashly.core.data.Resource
+import com.alizadeturkan.dashly.domain.repository.AuthRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -14,6 +14,8 @@ import javax.inject.Inject
 
 private val EMAIL_REGEX = Regex("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")
 private const val MIN_PASSWORD_LENGTH = 6
+// registerSchema.ts-dəki z.string().min(2)-yə uyğunlaşdırıldı
+private const val MIN_NAME_LENGTH = 2
 
 @HiltViewModel
 class RegisterViewModel @Inject constructor(
@@ -53,19 +55,26 @@ class RegisterViewModel @Inject constructor(
                 email = validated.email,
                 password = validated.password
             )) {
-                is RegisterResult.Success -> {
+                is Resource.Success -> {
                     _uiState.update { it.copy(isLoading = false) }
                     onSuccess()
                 }
-                is RegisterResult.Error -> {
+                is Resource.Error -> {
                     _uiState.update { it.copy(isLoading = false, generalError = result.message) }
+                }
+                is Resource.Loading -> {
+                    _uiState.update { it.copy(isLoading = true) }
                 }
             }
         }
     }
 
     private fun validate(state: RegisterUiState): RegisterUiState {
-        val nameError = if (state.name.isBlank()) "Ad boş ola bilməz" else null
+        val nameError = when {
+            state.name.isBlank() -> "Ad boş ola bilməz"
+            state.name.length < MIN_NAME_LENGTH -> "Ad ən azı $MIN_NAME_LENGTH simvol olmalıdır"
+            else -> null
+        }
 
         val emailError = when {
             state.email.isBlank() -> "Email boş ola bilməz"
