@@ -10,7 +10,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -31,11 +34,10 @@ import com.alizadeturkan.dashly.core.theme.BackgroundColor
 
 @Composable
 fun LoginScreen(
-    email: String = "",
-    password: String = "",
+    uiState: LoginUiState,
     onEmailChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
-    onLoginSuccess: () -> Unit,
+    onLoginClick: () -> Unit,
     onRegisterClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -53,7 +55,8 @@ fun LoginScreen(
 
             Card(
                 modifier = Modifier
-                    .fillMaxWidth(),
+                    .fillMaxWidth()
+                    .widthIn(max = 420.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = Color(0xFF17233D)
                 ),
@@ -66,7 +69,8 @@ fun LoginScreen(
 
                 Column(
                     modifier = Modifier
-                        .padding(24.dp),
+                        .padding(24.dp)
+                        .verticalScroll(rememberScrollState()),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
@@ -81,32 +85,66 @@ fun LoginScreen(
                         fontSize = 26.sp
                     )
 
-                    AppTextField(
-                        value = email,
-                        onValueChange = onEmailChange,
-                        label = "Email",
-                        placeholder = "Enter your email"
-                    )
+                    if (uiState.errorMessage != null) {
+                        Text(
+                            text = uiState.errorMessage,
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
 
-                    AppTextField(
-                        password,
-                        onValueChange = onPasswordChange,
-                        label = "Password",
-                        placeholder = "Enter your password",
-                        isPassword = true
-                    )
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        AppTextField(
+                            value = uiState.email,
+                            onValueChange = onEmailChange,
+                            label = "Email",
+                            placeholder = "Enter your email"
+                        )
+                        if (uiState.emailError != null) {
+                            Text(
+                                text = uiState.emailError,
+                                color = MaterialTheme.colorScheme.error,
+                                style = MaterialTheme.typography.bodySmall,
+                                modifier = Modifier.padding(start = 4.dp)
+                            )
+                        }
+                    }
+
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        AppTextField(
+                            value = uiState.password,
+                            onValueChange = onPasswordChange,
+                            label = "Password",
+                            placeholder = "Enter your password",
+                            isPassword = true
+                        )
+                        if (uiState.passwordError != null) {
+                            Text(
+                                text = uiState.passwordError,
+                                color = MaterialTheme.colorScheme.error,
+                                style = MaterialTheme.typography.bodySmall,
+                                modifier = Modifier.padding(start = 4.dp)
+                            )
+                        }
+                    }
 
                     GradientButton(
                         text = "Login",
-                        onClick = onLoginSuccess,
-                        modifier = Modifier
-                            .fillMaxWidth()
+                        onClick = onLoginClick,
+                        isLoading = uiState.isLoading,
+                        modifier = Modifier.fillMaxWidth()
                     )
 
                     Row(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-
                         Text(
                             text = "Don't have an account?",
                             color = Color.LightGray,
@@ -115,7 +153,8 @@ fun LoginScreen(
 
                         TextButton(
                             onClick = onRegisterClick,
-                            contentPadding = PaddingValues(0.dp)
+                            contentPadding = PaddingValues(0.dp),
+                            enabled = !uiState.isLoading
                         ) {
                             Text(
                                 text = " Register",
@@ -129,4 +168,18 @@ fun LoginScreen(
         }
     }
 }
+
+@Preview
+@Composable
+fun LoginScreenPreview() {
+    LoginScreen(
+        uiState = LoginUiState(),
+        onEmailChange = {},
+        onPasswordChange = {},
+        onLoginClick = {},
+        onRegisterClick = {}
+    )
+}
+
+
 

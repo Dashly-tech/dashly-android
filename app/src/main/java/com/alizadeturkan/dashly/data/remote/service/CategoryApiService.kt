@@ -1,7 +1,6 @@
-package com.alizadeturkan.dashly.data.remote
+package com.alizadeturkan.dashly.data.remote.service
 
-import com.alizadeturkan.dashly.core.data.Resource
-import retrofit2.Response
+import com.alizadeturkan.dashly.data.remote.dto.CategoryDto
 import retrofit2.http.GET
 
 interface CategoryApiService {

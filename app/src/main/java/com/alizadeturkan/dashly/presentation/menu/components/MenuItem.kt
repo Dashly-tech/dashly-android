@@ -1,6 +1,6 @@
-package com.alizadeturkan.dashly.presentation.menu
+package com.alizadeturkan.dashly.presentation.menu.components
 
-import android.R
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -25,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -37,8 +36,6 @@ import com.alizadeturkan.dashly.core.components.GradientButton
 @Composable
 fun MenuItemCard(
     title: String,
-    restaurantName: String,
-    location: String,
     price: String,
     imageUrl: String,
     onAddToCartClick: () -> Unit,
@@ -50,7 +47,8 @@ fun MenuItemCard(
         colors = CardDefaults.cardColors(
             containerColor = Color(0xFF131B2E)
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+        border = BorderStroke(1.dp, Color(0xFF1E2D42)),
     ) {
         Column(
             modifier = Modifier.fillMaxWidth()
@@ -82,7 +80,7 @@ fun MenuItemCard(
                 Spacer(modifier = Modifier.height(4.dp))
 
                 Text(
-                    text = restaurantName,
+                    text = "restaurantName",
                     color = Color(0xFFFF8A00),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
@@ -103,7 +101,7 @@ fun MenuItemCard(
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
-                        text = location,
+                        text = "location",
                         color = Color(0xFF8C96A8),
                         fontSize = 12.sp,
                         maxLines = 1,
@@ -141,8 +139,6 @@ fun MenuItemCardPreview() {
     MaterialTheme {
         MenuItemCard(
             title = "Margherita Pizza",
-            restaurantName = "Pizza Palace",
-            location = "Nərimanov",
             price = "$12.99",
             imageUrl = "https://picsum.photos/600/400",
             onAddToCartClick = {}

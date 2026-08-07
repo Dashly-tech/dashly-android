@@ -3,7 +3,7 @@ package com.alizadeturkan.dashly.presentation.catalog
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.alizadeturkan.dashly.core.data.Resource
-import com.alizadeturkan.dashly.domain.usecase.GetCategoriesUseCase
+import com.alizadeturkan.dashly.domain.usecase.category.GetCategoriesUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -16,8 +16,9 @@ import javax.inject.Inject
 class CategoryViewModel @Inject constructor(
     private val getCategoriesUseCase: GetCategoriesUseCase
 ) : ViewModel() {
+
     private val _uiState = MutableStateFlow(CategoryUiState())
-    var uiState: StateFlow<CategoryUiState> = _uiState.asStateFlow()
+    val uiState: StateFlow<CategoryUiState> = _uiState.asStateFlow()
 
     init {
         loadCategories()
@@ -25,7 +26,8 @@ class CategoryViewModel @Inject constructor(
 
     fun loadCategories() {
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isLoading = true)
+            _uiState.update { it.copy(isLoading = true, error = null) }
+
             when (val result = getCategoriesUseCase()) {
                 is Resource.Success -> {
                     _uiState.update {
@@ -35,11 +37,14 @@ class CategoryViewModel @Inject constructor(
                         )
                     }
                 }
-
                 is Resource.Error -> {
-                    _uiState.update { it.copy(isLoading = false, error = result.message) }
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            error = result.message
+                        )
+                    }
                 }
-
                 is Resource.Loading -> {
                     _uiState.update { it.copy(isLoading = true) }
                 }
