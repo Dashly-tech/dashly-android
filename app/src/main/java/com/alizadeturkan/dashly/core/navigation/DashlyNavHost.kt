@@ -22,7 +22,7 @@ fun DashlyNavHost(
 ) {
     NavHost(
         navController = navController,
-        startDestination = Screen.Menu(""),
+        startDestination = Screen.Welcome,
         modifier = modifier
     ) {
         composable<Screen.Welcome> {
