@@ -9,8 +9,10 @@ import androidx.navigation.compose.composable
 import com.alizadeturkan.dashly.presentation.allApp.AllApp
 import com.alizadeturkan.dashly.presentation.auth.login.LoginRoute
 import com.alizadeturkan.dashly.presentation.auth.register.RegisterRoute
+import com.alizadeturkan.dashly.presentation.cart.CartRoute
 import com.alizadeturkan.dashly.presentation.catalog.CategoryScreen
 import com.alizadeturkan.dashly.presentation.menu.MenuRoute
+import com.alizadeturkan.dashly.presentation.profile.ProfileRoute
 import com.alizadeturkan.dashly.presentation.restaurants.RestaurantRoute
 import com.alizadeturkan.dashly.presentation.welcome.WelcomeScreen
 
@@ -96,6 +98,20 @@ fun DashlyNavHost(
             )
         }
 
-
+        composable<Screen.Cart> {
+            CartRoute(
+                onCloseClick = {
+                    navController.navigateUp()
+                }
+            )
+        }
+//
+//        composable<Screen.Profile> {
+//            ProfileRoute(
+//                onNavigateToLogin = {
+//                    navController.navigate(Screen.Login)
+//                }
+//            )
+//        }
     }
 }

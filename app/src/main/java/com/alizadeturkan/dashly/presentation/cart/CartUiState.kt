@@ -7,7 +7,4 @@ data class CartUiState(
     val total: Double = 0.0,
     val isLoading: Boolean = false,
     val error: String? = null
-) {
-    val isEmpty: Boolean
-        get() = items.isEmpty() && !isLoading
-}
+)

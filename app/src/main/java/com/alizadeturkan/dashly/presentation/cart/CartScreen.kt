@@ -45,7 +45,7 @@ fun CartScreen(
     onIncrement: (Int) -> Unit,
     onDecrement: (Int) -> Unit,
     onRemove: (Int) -> Unit,
-    onClearCart: () -> Unit,
+    onCheckoutClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -64,7 +64,7 @@ fun CartScreen(
                 brush = Brush.horizontalGradient(
                     listOf(Color(0xFFFF8A00), Color(0xFFFF3D81))
                 ),
-                fontSize = 26.sp
+                fontSize = 24.sp
             )
 
             IconButton(onClick = onCloseClick) {
@@ -80,13 +80,19 @@ fun CartScreen(
 
         when {
             isLoading -> {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
                     CircularProgressIndicator(color = Color(0xFFFF8A00))
                 }
             }
 
             error != null -> {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
                     Text(
                         text = error,
                         color = MaterialTheme.colorScheme.error,
@@ -96,7 +102,10 @@ fun CartScreen(
             }
 
             items.isEmpty() -> {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
                     Text(
                         text = "Your cart is empty",
                         color = Color.LightGray,
@@ -120,32 +129,35 @@ fun CartScreen(
                     }
                 }
 
-                HorizontalDivider(color = Color.White.copy(alpha = 0.15f))
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(16.dp))
+                HorizontalDivider(color = Color(0xFF1E2F48))
+                Spacer(modifier = Modifier.height(16.dp))
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Total",
+                        text = "Total:",
                         color = Color.White,
-                        fontWeight = FontWeight.SemiBold,
-                        style = MaterialTheme.typography.bodyLarge
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Medium
                     )
-                    Text(
-                        text = "$" + "%.2f".format(total),
-                        color = Color(0xFFFFA000),
-                        fontWeight = FontWeight.Bold,
-                        style = MaterialTheme.typography.bodyLarge
+                    AppTitle(
+                        text = "$${"%.2f".format(total)}",
+                        brush = Brush.horizontalGradient(
+                            listOf(Color(0xFFFF8A00), Color(0xFFFF3D81))
+                        ),
+                        fontSize = 20.sp
                     )
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
                 GradientButton(
-                    text = "Clear Cart",
-                    onClick = onClearCart,
+                    text = "Proceed to Checkout",
+                    onClick = onCheckoutClick,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -160,39 +172,39 @@ fun CartScreenPreview() {
         items = listOf(
             CartItemUiModel(
                 id = 1,
-                menuItemId = 1,
-                name = "Pizza",
-                price = 10.0,
+                menuItemId = 101,
+                name = "Salmon Nigiri",
+                price = 14.80,
                 image = "",
-                quantity = 3,
-                subtotal = 30.0
+                quantity = 2,
+                subtotal = 29.60
             ),
             CartItemUiModel(
                 id = 2,
-                menuItemId = 2,
-                name = "Burger",
-                price = 5.0,
+                menuItemId = 102,
+                name = "Pepperoni Pizza",
+                price = 11.99,
                 image = "",
-                quantity = 2,
-                subtotal = 10.0
+                quantity = 1,
+                subtotal = 23.99
             ),
             CartItemUiModel(
                 id = 3,
-                menuItemId = 3,
-                name = "Salad",
-                price = 8.0,
+                menuItemId = 103,
+                name = "Margherita Pizza",
+                price = 12.99,
                 image = "",
                 quantity = 1,
-                subtotal = 8.0
+                subtotal = 12.99
             )
         ),
-        total = 48.0,
+        total = 54.58,
         isLoading = false,
         error = null,
         onCloseClick = {},
         onIncrement = {},
         onDecrement = {},
         onRemove = {},
-        onClearCart = {}
+        onCheckoutClick = {}
     )
 }

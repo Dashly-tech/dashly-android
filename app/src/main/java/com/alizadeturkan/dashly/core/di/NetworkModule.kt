@@ -1,10 +1,13 @@
 package com.alizadeturkan.dashly.core.di
 
-import com.alizadeturkan.dashly.core.network.PersistentCookieJar
 import com.alizadeturkan.dashly.core.utils.Constants.BASE_URL
+import com.alizadeturkan.dashly.data.remote.interceptor.AuthInterceptor
 import com.alizadeturkan.dashly.data.remote.service.CartApiService
 import com.alizadeturkan.dashly.data.remote.service.AuthApiService
 import com.alizadeturkan.dashly.data.remote.service.CategoryApiService
+import com.alizadeturkan.dashly.data.remote.service.MenuApiService
+import com.alizadeturkan.dashly.data.remote.service.RestaurantApiService
+import com.google.gson.Gson
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -28,32 +31,32 @@ object NetworkModule {
         }
     }
 
-
     @Provides
     @Singleton
-    fun provideCookieJar(persistentCookieJar: PersistentCookieJar): CookieJar {
-        return persistentCookieJar
+    fun provideGson(): Gson {
+        return Gson()
     }
+    
 
     @Provides
     @Singleton
     fun provideOkHttpClient(
         loggingInterceptor: HttpLoggingInterceptor,
-        cookieJar: CookieJar
+        authInterceptor: AuthInterceptor,
     ): OkHttpClient {
         return OkHttpClient.Builder()
             .addInterceptor(loggingInterceptor)
-            .cookieJar(cookieJar)
+            .addInterceptor(authInterceptor)
             .build()
     }
 
     @Provides
     @Singleton
-    fun provideRetrofit(okHttpClient: OkHttpClient): Retrofit {
+    fun provideRetrofit(okHttpClient: OkHttpClient, gson: Gson): Retrofit {
         return Retrofit.Builder()
             .baseUrl(BASE_URL)
             .client(okHttpClient)
-            .addConverterFactory(GsonConverterFactory.create())
+            .addConverterFactory(GsonConverterFactory.create(gson))
             .build()
     }
 
@@ -73,5 +76,17 @@ object NetworkModule {
     @Singleton
     fun provideCartApiService(retrofit: Retrofit): CartApiService {
         return retrofit.create(CartApiService::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideMenuApiService(retrofit: Retrofit): MenuApiService {
+        return retrofit.create(MenuApiService::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideRestaurantApiService(retrofit: Retrofit): RestaurantApiService {
+        return retrofit.create(RestaurantApiService::class.java)
     }
 }

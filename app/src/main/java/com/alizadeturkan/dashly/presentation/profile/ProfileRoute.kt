@@ -13,18 +13,17 @@ fun ProfileRoute(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-
-    LaunchedEffect(uiState.sessionExpired) {
-        if (uiState.sessionExpired) {
-            onNavigateToLogin()
-        }
-    }
+//
+//    LaunchedEffect(uiState.sessionExpired) {
+//        if (uiState.sessionExpired) {
+//            onNavigateToLogin()
+//        }
+//    }
 
     ProfileScreen(
         user = uiState.user,
         isLoading = uiState.isLoading,
-        error = uiState.error,
-        onLogoutClick = { viewModel.onLogoutClick(onLoggedOut = onNavigateToLogin) },
-        onRetryClick = { viewModel.loadProfile() }
+        error = uiState.errorMessage,
+        onRetryClick = { viewModel.getProfile() }
     )
 }

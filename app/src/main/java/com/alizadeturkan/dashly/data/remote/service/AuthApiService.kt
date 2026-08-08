@@ -20,8 +20,6 @@ interface AuthApiService {
         @Body request: LoginRequestDto
     ): Response<AuthResponseDto>
 
-    //
-
     @POST("api/auth/logout")
     suspend fun logout(): Response<Unit>
 

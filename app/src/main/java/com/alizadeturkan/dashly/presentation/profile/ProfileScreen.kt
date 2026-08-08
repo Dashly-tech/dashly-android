@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.alizadeturkan.dashly.core.components.AppTitle
@@ -34,7 +35,6 @@ fun ProfileScreen(
     user: UserUiModel?,
     isLoading: Boolean,
     error: String?,
-    onLogoutClick: () -> Unit,
     onRetryClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -95,11 +95,11 @@ fun ProfileScreen(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                GradientButton(
-                    text = "Çıxış et",
-                    onClick = onLogoutClick,
-                    modifier = Modifier.fillMaxWidth()
-                )
+//                GradientButton(
+//                    text = "Çıxış et",
+//                    onClick = onLogoutClick,
+//                    modifier = Modifier.fillMaxWidth()
+//                )
             }
         }
     }
@@ -116,4 +116,24 @@ private fun ProfileField(label: String, value: String) {
             style = MaterialTheme.typography.bodyLarge
         )
     }
+}
+
+
+@Preview(showBackground = true, name = "Success State")
+@Composable
+private fun ProfileScreenPreview() {
+    ProfileScreen(
+        user = UserUiModel(
+            id = 1,
+            name = "Türkan Əlizadə",
+            email = "turkan@example.com",
+            role = "Customer",
+            isActive = true,
+            createdAt = "2026-01-01",
+            updatedAt = "2026-01-01"
+        ),
+        isLoading = false,
+        error = null,
+        onRetryClick = {}
+    )
 }
