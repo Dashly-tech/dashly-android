@@ -10,14 +10,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -30,16 +26,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.alizadeturkan.dashly.core.components.AppTitle
 import com.alizadeturkan.dashly.core.components.GradientButton
 import com.alizadeturkan.dashly.core.theme.BackgroundColor
-import com.alizadeturkan.dashly.domain.CartItem
+import com.alizadeturkan.dashly.domain.model.CartItemUiModel
+import com.alizadeturkan.dashly.presentation.cart.components.CartItemRow
 
 @Composable
 fun CartScreen(
-    items: List<CartItem>,
+    items: List<CartItemUiModel>,
     total: Double,
     isLoading: Boolean,
     error: String?,
@@ -155,59 +153,46 @@ fun CartScreen(
     }
 }
 
+@Preview(showBackground = true)
 @Composable
-private fun CartItemRow(
-    item: CartItem,
-    onIncrement: () -> Unit,
-    onDecrement: () -> Unit,
-    onRemove: () -> Unit
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = item.name,
-                color = Color.White,
-                fontWeight = FontWeight.Medium,
-                style = MaterialTheme.typography.bodyMedium
+fun CartScreenPreview() {
+    CartScreen(
+        items = listOf(
+            CartItemUiModel(
+                id = 1,
+                menuItemId = 1,
+                name = "Pizza",
+                price = 10.0,
+                image = "",
+                quantity = 3,
+                subtotal = 30.0
+            ),
+            CartItemUiModel(
+                id = 2,
+                menuItemId = 2,
+                name = "Burger",
+                price = 5.0,
+                image = "",
+                quantity = 2,
+                subtotal = 10.0
+            ),
+            CartItemUiModel(
+                id = 3,
+                menuItemId = 3,
+                name = "Salad",
+                price = 8.0,
+                image = "",
+                quantity = 1,
+                subtotal = 8.0
             )
-            Text(
-                text = "$" + "%.2f".format(item.price),
-                color = Color.LightGray,
-                style = MaterialTheme.typography.bodySmall
-            )
-        }
-
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onDecrement, modifier = Modifier.size(28.dp)) {
-                Icon(
-                    imageVector = Icons.Default.Remove,
-                    contentDescription = "Decrease quantity",
-                    tint = Color.White
-                )
-            }
-            Text(
-                text = item.quantity.toString(),
-                color = Color.White,
-                modifier = Modifier.padding(horizontal = 6.dp)
-            )
-            IconButton(onClick = onIncrement, modifier = Modifier.size(28.dp)) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = "Increase quantity",
-                    tint = Color.White
-                )
-            }
-            IconButton(onClick = onRemove, modifier = Modifier.size(28.dp)) {
-                Icon(
-                    imageVector = Icons.Default.Delete,
-                    contentDescription = "Remove item",
-                    tint = Color(0xFFFF5252)
-                )
-            }
-        }
-    }
+        ),
+        total = 48.0,
+        isLoading = false,
+        error = null,
+        onCloseClick = {},
+        onIncrement = {},
+        onDecrement = {},
+        onRemove = {},
+        onClearCart = {}
+    )
 }

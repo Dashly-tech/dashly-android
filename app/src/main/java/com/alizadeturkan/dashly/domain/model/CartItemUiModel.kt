@@ -1,6 +1,6 @@
-package com.alizadeturkan.dashly.domain
+package com.alizadeturkan.dashly.domain.model
 
-data class CartItem(
+data class CartItemUiModel(
     val id:Int,
     val menuItemId:Int,
     val name:String,
@@ -9,4 +9,3 @@ data class CartItem(
     val quantity:Int,
     val subtotal:Double
 )
-

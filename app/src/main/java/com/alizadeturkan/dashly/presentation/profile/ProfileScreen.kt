@@ -27,11 +27,11 @@ import androidx.compose.ui.unit.sp
 import com.alizadeturkan.dashly.core.components.AppTitle
 import com.alizadeturkan.dashly.core.components.GradientButton
 import com.alizadeturkan.dashly.core.theme.BackgroundColor
-import com.alizadeturkan.dashly.domain.User
+import com.alizadeturkan.dashly.domain.model.UserUiModel
 
 @Composable
 fun ProfileScreen(
-    user: User?,
+    user: UserUiModel?,
     isLoading: Boolean,
     error: String?,
     onLogoutClick: () -> Unit,

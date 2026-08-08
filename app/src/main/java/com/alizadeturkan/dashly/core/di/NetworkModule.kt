@@ -2,9 +2,9 @@ package com.alizadeturkan.dashly.core.di
 
 import com.alizadeturkan.dashly.core.network.PersistentCookieJar
 import com.alizadeturkan.dashly.core.utils.Constants.BASE_URL
-import com.alizadeturkan.dashly.data.remote.AuthApiService
-import com.alizadeturkan.dashly.data.remote.CartApiService
-import com.alizadeturkan.dashly.data.remote.CategoryApiService
+import com.alizadeturkan.dashly.data.remote.service.CartApiService
+import com.alizadeturkan.dashly.data.remote.service.AuthApiService
+import com.alizadeturkan.dashly.data.remote.service.CategoryApiService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

@@ -52,7 +52,6 @@ class ProfileViewModel @Inject constructor(
     fun onLogoutClick(onLoggedOut: () -> Unit) {
         viewModelScope.launch {
             authRepository.logout()
-
             onLoggedOut()
         }
     }

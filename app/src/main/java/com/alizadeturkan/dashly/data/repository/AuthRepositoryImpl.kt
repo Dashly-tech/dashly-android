@@ -1,103 +1,115 @@
 package com.alizadeturkan.dashly.data.repository
 
 import com.alizadeturkan.dashly.core.data.Resource
-import com.alizadeturkan.dashly.core.network.PersistentCookieJar
-import com.alizadeturkan.dashly.data.remote.AuthApiService
-import com.alizadeturkan.dashly.data.remote.ErrorResponseDto
-import com.alizadeturkan.dashly.data.remote.LoginRequest
-import com.alizadeturkan.dashly.data.remote.RegisterRequest
-import com.alizadeturkan.dashly.data.remote.toDomain
-import com.alizadeturkan.dashly.domain.User
+import com.alizadeturkan.dashly.data.local.TokenManager
+import com.alizadeturkan.dashly.data.remote.dto.authDto.AuthResponseDto
+import com.alizadeturkan.dashly.data.remote.dto.authDto.LoginRequestDto
+import com.alizadeturkan.dashly.data.remote.dto.authDto.RegisterRequestDto
+import com.alizadeturkan.dashly.data.remote.dto.user.UserResponseDto
+import com.alizadeturkan.dashly.data.remote.service.AuthApiService
 import com.alizadeturkan.dashly.domain.repository.AuthRepository
 import com.google.gson.Gson
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import okhttp3.ResponseBody
+import retrofit2.HttpException
+import java.io.IOException
 import javax.inject.Inject
-
 
 class AuthRepositoryImpl @Inject constructor(
     private val api: AuthApiService,
-    private val cookieJar: PersistentCookieJar
+    private val tokenManager: TokenManager,
+    private val gson: Gson
 ) : AuthRepository {
 
-    private val gson = Gson()
+    override fun register(name: String, email: String, password: String): Flow<Resource<Unit>> =
+        flow {
+            emit(Resource.Loading)
+            try {
+                val response = api.register(RegisterRequestDto(name, email, password))
+                if (response.isSuccessful) {
+                    val body = response.body()
+                    if (body?.accessToken != null && body.refreshToken != null) {
+                        tokenManager.saveTokens(body.accessToken, body.refreshToken)
+                    }
+                    emit(Resource.Success(Unit))
+                } else {
+                    val errorMsg = parseError(response.errorBody())
+                    emit(Resource.Error(message = errorMsg))
+                }
+            } catch (e: IOException) {
+                emit(
+                    Resource.Error(
+                        message = "Please check your internet connection.",
+                        exception = e
+                    )
+                )
+            } catch (e: HttpException) {
+                emit(Resource.Error(message = "Server error: ${e.localizedMessage}", exception = e))
+            } catch (e: Exception) {
+                emit(
+                    Resource.Error(
+                        message = "Unexpected error: ${e.localizedMessage}",
+                        exception = e
+                    )
+                )
+            }
+        }
 
-    override suspend fun register(name: String, email: String, password: String): Resource<User> {
-        return try {
-            val response = api.register(RegisterRequest(name, email, password))
-            val userDto = response.user
-                ?: return Resource.Error("Server cavabında istifadəçi məlumatı yoxdur")
-            Resource.Success(userDto.toDomain())
-        } catch (e: retrofit2.HttpException) {
-            Resource.Error(parseHttpError(e), e)
-        } catch (e: java.io.IOException) {
-            Resource.Error("İnternet bağlantısını yoxlayın", e)
+    override fun login(
+        email: String,
+        password: String
+    ): Flow<Resource<Unit>> = flow {
+        emit(Resource.Loading)
+        try {
+            val response = api.login(LoginRequestDto(email, password))
+            if (response.isSuccessful) {
+                val body = response.body()
+                val accessToken = body?.accessToken
+                val refreshToken = body?.refreshToken
+
+                if (!accessToken.isNullOrEmpty() && !refreshToken.isNullOrEmpty()) {
+                    tokenManager.saveTokens(
+                        accessToken, refreshToken
+                    )
+                    emit(Resource.Success(Unit))
+                } else if (!accessToken.isNullOrEmpty()) {
+                    tokenManager.saveTokens(
+                        accessToken = accessToken,
+                        refreshToken = ""
+                    )
+                    emit(Resource.Success(Unit))
+                } else {
+                    emit(Resource.Error("Token is missing from server response."))
+                }
+            } else {
+                val errorMsg = parseError(response.errorBody())
+                emit(Resource.Error(errorMsg))
+            }
+        } catch (e: IOException) {
+            emit(Resource.Error("Couldn't reach server. Check your internet connection."))
+        } catch (e: HttpException) {
+            emit(Resource.Error(e.localizedMessage ?: "An unexpected HTTP error occurred."))
         } catch (e: Exception) {
-            Resource.Error(e.localizedMessage ?: "Naməlum xəta", e)
+            emit(Resource.Error(e.localizedMessage ?: "An unknown error occurred."))
         }
     }
 
-    override suspend fun login(email: String, password: String): Resource<User> {
-        return try {
-            val response = api.login(LoginRequest(email, password))
-            val userDto = response.user
-                ?: return Resource.Error("Server cavabında istifadəçi məlumatı yoxdur")
-            Resource.Success(userDto.toDomain())
-        } catch (e: retrofit2.HttpException) {
-            Resource.Error(parseHttpError(e), e)
-        } catch (e: java.io.IOException) {
-            Resource.Error("İnternet bağlantısını yoxlayın", e)
-        } catch (e: Exception) {
-            Resource.Error(e.localizedMessage ?: "Naməlum xəta", e)
-        }
-    }
-
-    override suspend fun getProfile(): Resource<User> {
-        return try {
-            val response = api.getProfile()
-            val userDto = response.user
-                ?: return Resource.Error("Server cavabında istifadəçi məlumatı yoxdur")
-            Resource.Success(userDto.toDomain())
-        } catch (e: retrofit2.HttpException) {
-
-            Resource.Error(parseHttpError(e), e)
-        } catch (e: java.io.IOException) {
-            Resource.Error("İnternet bağlantısını yoxlayın", e)
-        } catch (e: Exception) {
-            Resource.Error(e.localizedMessage ?: "Naməlum xəta", e)
-        }
+    override suspend fun getProfile(): Resource<UserResponseDto> {
+        TODO("Not yet implemented")
     }
 
     override suspend fun logout(): Resource<Unit> {
+        TODO("Not yet implemented")
+    }
+
+    private fun parseError(errorBody: ResponseBody?): String {
         return try {
-            val response = api.logout()
-
-            cookieJar.clear()
-            if (response.isSuccessful) {
-                Resource.Success(Unit)
-            } else {
-                Resource.Error("Çıxış edilmədi (${response.code()})")
-            }
+            val errorJson = errorBody?.string()
+            val response = gson.fromJson(errorJson, AuthResponseDto::class.java)
+            response.message ?: "An unexpected error occurred."
         } catch (e: Exception) {
-
-            cookieJar.clear()
-            Resource.Error(e.localizedMessage ?: "Çıxış zamanı xəta, lokal olaraq çıxıldı", e)
+            "An error occurred."
         }
-    }
-
-    private fun parseHttpError(e: retrofit2.HttpException): String {
-        val realMessage = try {
-            val errorBody = e.response()?.errorBody()?.string()
-            if (errorBody.isNullOrBlank()) null
-            else gson.fromJson(errorBody, ErrorResponseDto::class.java)?.message
-        } catch (parseException: Exception) {
-            null
-        }
-        return realMessage ?: genericMessage(e.code())
-    }
-
-    private fun genericMessage(code: Int): String = when (code) {
-        400 -> "Məlumatlar düzgün deyil"
-        401 -> "Email və ya şifrə yanlışdır"
-        409 -> "Bu email artıq istifadə olunur"
-        else -> "Server xətası ($code)"
     }
 }
