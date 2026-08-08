@@ -1,4 +1,4 @@
-package com.alizadeturkan.dashly.core.navigation
+package com.alizadeturkan.dashly.presentation.main
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.DrawerValue
@@ -12,10 +12,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.alizadeturkan.dashly.core.components.TopBar
+import com.alizadeturkan.dashly.core.navigation.DashlyNavHost
+import com.alizadeturkan.dashly.core.navigation.Screen
+import com.alizadeturkan.dashly.presentation.cart.CartRoute
 import com.alizadeturkan.dashly.presentation.drawer.DashlyDrawerContent
-import com.alizadeturkan.dashly.presentation.main.MainViewModel
 import kotlinx.coroutines.launch
 
 @Composable
@@ -27,6 +31,10 @@ fun MainAppScreen(
     val scope = rememberCoroutineScope()
 
     val isLoggedIn by viewModel.isLoggedIn.collectAsStateWithLifecycle()
+
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = navBackStackEntry?.destination
+    val isCartScreen = currentDestination?.hasRoute<Screen.Cart>() == true
 
     fun navigateAndClose(action: () -> Unit) {
         scope.launch { drawerState.close() }
@@ -69,32 +77,37 @@ fun MainAppScreen(
         Scaffold(
             containerColor = MaterialTheme.colorScheme.background,
             topBar = {
-                TopBar(
-                    isLoggedIn = isLoggedIn,
-                    onMenuClick = {
-                        scope.launch { drawerState.open() }
-                    },
-                    onLogoClick = {
-                        navController.navigate(Screen.Welcome) {
-                            popUpTo(Screen.Welcome) { inclusive = true }
+                if (!isCartScreen) {
+                    TopBar(
+                        isLoggedIn = isLoggedIn,
+                        onMenuClick = {
+                            scope.launch { drawerState.open() }
+                        },
+                        onLogoClick = {
+                            navController.navigate(Screen.Welcome) {
+                                popUpTo(Screen.Welcome) { inclusive = true }
+                            }
+                        },
+                        onLoginClick = {
+                            navController.navigate(Screen.Login)
+                        },
+                        onRegisterClick = {
+                            navController.navigate(Screen.Register)
+                        },
+                        onProfileClick = {
+                            // Profile nav
+                        },
+                        onLogoutClick = {
+                            viewModel.logout()
+                            navController.navigate(Screen.Welcome) {
+                                popUpTo(0) { inclusive = true }
+                            }
+                        },
+                        onCartClick = {
+                            navController.navigate(Screen.Cart)
                         }
-                    },
-                    onLoginClick = {
-                        navController.navigate(Screen.Login)
-                    },
-                    onRegisterClick = {
-                        navController.navigate(Screen.Register)
-                    },
-                    onProfileClick = {
-                        // Profile nav
-                    },
-                    onLogoutClick = {
-                        viewModel.logout()
-                    },
-                    onCartClick = {
-                        // Cart nav
-                    }
-                )
+                    )
+                }
             }
         ) { innerPadding ->
             DashlyNavHost(

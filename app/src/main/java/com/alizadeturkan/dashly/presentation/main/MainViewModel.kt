@@ -2,36 +2,29 @@ package com.alizadeturkan.dashly.presentation.main
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.alizadeturkan.dashly.data.local.TokenManager
+import com.alizadeturkan.dashly.domain.repository.AuthRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class MainViewModel @Inject constructor(
-    private val tokenManager: TokenManager
+    private val authRepository: AuthRepository
 ) : ViewModel() {
 
-    private val _isLoggedIn = MutableStateFlow(false)
-    val isLoggedIn: StateFlow<Boolean> = _isLoggedIn.asStateFlow()
-
-    init {
-        viewModelScope.launch {
-            tokenManager.accessToken.collect { token ->
-                _isLoggedIn.value = !token.isNullOrEmpty()
-            }
-        }
-    }
+    val isLoggedIn: StateFlow<Boolean> = authRepository.isLoggedIn
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = false
+        )
 
     fun logout() {
         viewModelScope.launch {
-            tokenManager.clearTokens()
+            authRepository.logout().collect {}
         }
     }
 }

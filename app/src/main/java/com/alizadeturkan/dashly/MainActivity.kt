@@ -6,8 +6,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.alizadeturkan.dashly.core.navigation.MainAppScreen
 import com.alizadeturkan.dashly.core.theme.DashlyTheme
+import com.alizadeturkan.dashly.presentation.main.MainAppScreen
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

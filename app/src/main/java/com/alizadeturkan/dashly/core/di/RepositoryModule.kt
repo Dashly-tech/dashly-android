@@ -1,10 +1,12 @@
 package com.alizadeturkan.dashly.core.di
 
 import com.alizadeturkan.dashly.data.repository.AuthRepositoryImpl
+import com.alizadeturkan.dashly.data.repository.CartRepositoryImpl
 import com.alizadeturkan.dashly.data.repository.CategoryRepositoryImpl
 import com.alizadeturkan.dashly.data.repository.MenuRepositoryImpl
 import com.alizadeturkan.dashly.data.repository.RestaurantRepositoryImpl
 import com.alizadeturkan.dashly.domain.repository.AuthRepository
+import com.alizadeturkan.dashly.domain.repository.CartRepository
 import com.alizadeturkan.dashly.domain.repository.CategoryRepository
 import com.alizadeturkan.dashly.domain.repository.MenuRepository
 import com.alizadeturkan.dashly.domain.repository.RestaurantRepository
@@ -39,4 +41,11 @@ abstract class RepositoryModule {
     abstract fun bindMenuRepository(
         impl: MenuRepositoryImpl
     ): MenuRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindCartRepository(
+        impl: CartRepositoryImpl
+    ): CartRepository
+
 }

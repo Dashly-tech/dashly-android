@@ -1,31 +1,27 @@
 package com.alizadeturkan.dashly.core.di
 
-import android.content.Context
 import com.alizadeturkan.dashly.core.utils.Constants.BASE_URL
-import com.alizadeturkan.dashly.data.local.TokenManager
+import com.alizadeturkan.dashly.data.remote.interceptor.AuthInterceptor
+import com.alizadeturkan.dashly.data.remote.service.CartApiService
 import com.alizadeturkan.dashly.data.remote.service.AuthApiService
 import com.alizadeturkan.dashly.data.remote.service.CategoryApiService
 import com.alizadeturkan.dashly.data.remote.service.MenuApiService
 import com.alizadeturkan.dashly.data.remote.service.RestaurantApiService
+import com.google.gson.Gson
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
-import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import okhttp3.CookieJar
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
-import com.google.gson.Gson
 import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
-
-    @Provides
-    @Singleton
-    fun provideGson(): Gson = Gson()
 
     @Provides
     @Singleton
@@ -37,19 +33,30 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(loggingInterceptor: HttpLoggingInterceptor): OkHttpClient {
+    fun provideGson(): Gson {
+        return Gson()
+    }
+    
+
+    @Provides
+    @Singleton
+    fun provideOkHttpClient(
+        loggingInterceptor: HttpLoggingInterceptor,
+        authInterceptor: AuthInterceptor,
+    ): OkHttpClient {
         return OkHttpClient.Builder()
             .addInterceptor(loggingInterceptor)
+            .addInterceptor(authInterceptor)
             .build()
     }
 
     @Provides
     @Singleton
-    fun provideRetrofit(okHttpClient: OkHttpClient): Retrofit {
+    fun provideRetrofit(okHttpClient: OkHttpClient, gson: Gson): Retrofit {
         return Retrofit.Builder()
             .baseUrl(BASE_URL)
             .client(okHttpClient)
-            .addConverterFactory(GsonConverterFactory.create())
+            .addConverterFactory(GsonConverterFactory.create(gson))
             .build()
     }
 
@@ -67,13 +74,19 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideRestaurantApiService(retrofit: Retrofit): RestaurantApiService {
-        return retrofit.create(RestaurantApiService::class.java)
+    fun provideCartApiService(retrofit: Retrofit): CartApiService {
+        return retrofit.create(CartApiService::class.java)
     }
 
     @Provides
     @Singleton
     fun provideMenuApiService(retrofit: Retrofit): MenuApiService {
         return retrofit.create(MenuApiService::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideRestaurantApiService(retrofit: Retrofit): RestaurantApiService {
+        return retrofit.create(RestaurantApiService::class.java)
     }
 }

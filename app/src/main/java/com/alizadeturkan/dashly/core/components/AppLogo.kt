@@ -28,8 +28,8 @@ fun AppLogo(
 ) {
 
     Row(
-        modifier = modifier.clickable { onClick() },
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.clickable { onClick() }
     ) {
 
         Box(
